@@ -1,5 +1,9 @@
-
-import { Pill, Baby, Activity, Sparkles, ArrowRight } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import { Pill, Baby, Activity, Sparkles, ArrowRight, Loader2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { buscar } from '../../services/Service'
+import type Produtos from '../../models/Produtos'
+import CardProdutos from '../../components/produtos/cardprodutos/CardProdutos'
 
 
 const categoriasExemplo = [
@@ -10,10 +14,28 @@ const categoriasExemplo = [
 ]
 
 function Home() {
+  const [produtos, setProdutos] = useState<Produtos[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  async function buscarProdutos() {
+    try {
+      // Busca apenas os 4 primeiros produtos para o destaque da Home
+      await buscar('/produtos', setProdutos)
+    } catch (error) {
+      console.error("Erro ao carregar produtos na Home", error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    buscarProdutos()
+  }, [])
+
   return (
     <div className="min-h-screen bg-slate-50">
       
-      
+      {/* Hero Section */}
       <section className="relative overflow-hidden bg-emerald-600 py-12 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl">
@@ -28,20 +50,21 @@ function Home() {
               As melhores ofertas em medicamentos, cosméticos e cuidados pessoais com entrega rápida e segura.
             </p>
             <div className="mt-10 flex gap-4">
-              <button className="bg-white text-emerald-700 px-8 py-3 rounded-xl font-bold hover:bg-emerald-50 transition-colors shadow-lg">
-                Ver Ofertas
-              </button>
+              <Link to="/produtos">
+                <button className="bg-white text-emerald-700 px-8 py-3 rounded-xl font-bold hover:bg-emerald-50 transition-colors shadow-lg">
+                  Ver Ofertas
+                </button>
+              </Link>
               <button className="border-2 border-emerald-400 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-500 transition-colors">
                 Baixar App
               </button>
             </div>
           </div>
         </div>
-        
         <div className="absolute top-0 right-0 w-1/3 h-full bg-white/5 -skew-x-12 transform translate-x-1/2" />
       </section>
 
-      
+      {/* Categorias */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {categoriasExemplo.map((cat) => (
@@ -58,42 +81,35 @@ function Home() {
         </div>
       </section>
 
-      
+      {/* Vitrine de Produtos Reais */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex justify-between items-end mb-8">
           <div>
             <h2 className="text-2xl font-bold text-slate-800 tracking-tight">Produtos em Destaque</h2>
-            <p className="text-slate-500">Os itens mais procurados da semana</p>
+            <p className="text-slate-500">Os itens mais procurados do estoque</p>
           </div>
-          <button className="flex items-center gap-2 text-emerald-600 font-bold hover:underline">
-            Ver tudo <ArrowRight className="w-4 h-4" />
-          </button>
+          <Link to="/produtos">
+            <button className="flex items-center gap-2 text-emerald-600 font-bold hover:underline">
+              Ver tudo <ArrowRight className="w-4 h-4" />
+            </button>
+          </Link>
         </div>
 
-       
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="bg-white rounded-2xl p-4 border border-slate-100 hover:border-emerald-200 transition-colors group">
-              <div className="aspect-square bg-slate-50 rounded-xl mb-4 overflow-hidden flex items-center justify-center">
-               <div className="text-slate-300 italic">Foto do Produto</div>
-              </div>
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                  Categoria
-                </span>
-                <h3 className="font-bold text-slate-800 line-clamp-2">Nome do Produto {i} - 500mg com 30 comprimidos</h3>
-                <div className="pt-2 flex items-center justify-between">
-                  <span className="text-xl font-black text-slate-900">R$ 29,90</span>
-                  <button className="bg-emerald-500 hover:bg-emerald-600 text-white p-2 rounded-lg transition-colors shadow-sm">
-                    <ArrowRight className="w-5 h-5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="flex justify-center py-10">
+            <Loader2 className="animate-spin text-emerald-500 w-10 h-10" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Limitando a 4 produtos para a Home usando .slice(0, 4) */}
+            {produtos.slice(0, 4).map((prod) => (
+              <CardProdutos key={prod.id} produto={prod} />
+            ))}
+          </div>
+        )}
       </section>
 
+      {/* Banner de Desconto */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="bg-slate-900 rounded-[2rem] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
           <div className="relative z-10 text-center md:text-left">
@@ -103,7 +119,6 @@ function Home() {
           <button className="relative z-10 bg-emerald-500 text-white px-10 py-4 rounded-xl font-bold hover:scale-105 transition-transform">
             Copiar Cupom
           </button>
-          
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-32 -mt-32" />
         </div>
       </section>

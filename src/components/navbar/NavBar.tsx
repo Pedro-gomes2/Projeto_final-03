@@ -51,7 +51,7 @@ function NavBar() {
           </div>
 
           {/* Ações/Links - Desktop */}
-          <div className="hidden md:flex items-center gap-6">
+          {/* <div className="hidden md:flex items-center gap-6">
             <button className="flex flex-col items-center text-slate-600 hover:text-emerald-600 transition-colors">
               <User className="w-6 h-6" />
               <span className="text-[10px] font-bold uppercase tracking-wider">Conta</span>
@@ -63,7 +63,7 @@ function NavBar() {
                 0
               </span>
             </button>
-          </div>
+          </div> */}
 
           {/* Menu Mobile Button */}
           <div className="md:hidden">
@@ -96,14 +96,14 @@ function NavBar() {
           
           <hr className="border-slate-100" />
           
-          <div className="grid grid-cols-2 gap-4 text-center">
+          {/* <div className="grid grid-cols-2 gap-4 text-center">
             <button className="flex flex-col items-center gap-1 p-3 bg-slate-50 rounded-xl text-slate-700 font-medium">
               <User size={20} /> Perfil
             </button>
             <button className="flex flex-col items-center gap-1 p-3 bg-emerald-50 rounded-xl text-emerald-700 font-medium">
               <ShoppingCart size={20} /> Carrinho
             </button>
-          </div>
+          </div> */}
         </div>
       )}
     </nav>
