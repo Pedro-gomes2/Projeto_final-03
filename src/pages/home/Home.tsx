@@ -1,7 +1,7 @@
 
 import { Pill, Baby, Activity, Sparkles, ArrowRight } from 'lucide-react'
 
-// Simulando dados baseados na sua interface
+
 const categoriasExemplo = [
   { id: 1, nome: 'Medicamentos', icone: <Pill /> },
   { id: 2, nome: 'Cuidados Pessoais', icone: <Sparkles /> },
@@ -13,7 +13,7 @@ function Home() {
   return (
     <div className="min-h-screen bg-slate-50">
       
-      {/* Banner Principal / Hero */}
+      
       <section className="relative overflow-hidden bg-emerald-600 py-12 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl">
@@ -37,11 +37,11 @@ function Home() {
             </div>
           </div>
         </div>
-        {/* Elemento Decorativo */}
+        
         <div className="absolute top-0 right-0 w-1/3 h-full bg-white/5 -skew-x-12 transform translate-x-1/2" />
       </section>
 
-      {/* Seção de Categorias */}
+      
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {categoriasExemplo.map((cat) => (
@@ -58,7 +58,7 @@ function Home() {
         </div>
       </section>
 
-      {/* Vitrine de Produtos */}
+      
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex justify-between items-end mb-8">
           <div>
@@ -70,13 +70,12 @@ function Home() {
           </button>
         </div>
 
-        {/* Grid de Produtos - Exemplo baseado no seu Model */}
+       
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="bg-white rounded-2xl p-4 border border-slate-100 hover:border-emerald-200 transition-colors group">
               <div className="aspect-square bg-slate-50 rounded-xl mb-4 overflow-hidden flex items-center justify-center">
-                {/* Aqui entraria a foto do seu modelo Produtos */}
-                <div className="text-slate-300 italic">Foto do Produto</div>
+               <div className="text-slate-300 italic">Foto do Produto</div>
               </div>
               <div className="space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
@@ -95,7 +94,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Seção de Newsletter / Cupom */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="bg-slate-900 rounded-[2rem] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
           <div className="relative z-10 text-center md:text-left">
@@ -105,7 +103,7 @@ function Home() {
           <button className="relative z-10 bg-emerald-500 text-white px-10 py-4 rounded-xl font-bold hover:scale-105 transition-transform">
             Copiar Cupom
           </button>
-          {/* Círculos decorativos */}
+          
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full -mr-32 -mt-32" />
         </div>
       </section>
